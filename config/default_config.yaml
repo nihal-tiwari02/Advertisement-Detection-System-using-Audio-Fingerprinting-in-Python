@@ -1,0 +1,58 @@
+# Example configuration for ad detection
+
+# Audio Processing Settings
+sample_rate: 22050
+audio_format: wav
+
+# Detection Settings
+detection_method: combined  # Options: cross_correlation, spectral, dtw, combined, fingerprint
+confidence_threshold: 0.7
+vote_threshold: 2  # For combined method
+
+# Cross-Correlation Settings
+cross_correlation:
+  threshold: 0.65
+  min_distance_ratio: 0.8
+
+# Spectral Matching Settings
+spectral:
+  threshold: 0.70
+  n_mfcc: 20
+  hop_length: 512
+  overlap: 0.5
+
+# DTW Settings
+dtw:
+  threshold: 0.75
+  radius: 1
+
+# Fingerprinting Settings
+fingerprint:
+  method: spectral_hash  # Options: spectral_hash, peak_constellation, mfcc_hash
+  threshold: 0.7
+
+# Preprocessing Settings
+preprocessing:
+  normalize: true
+  remove_silence: true
+  silence_threshold_db: 25
+  apply_preemphasis: false
+
+# Processing Settings
+chunk_duration: 300  # seconds (5 minutes)
+parallel_processing: false
+
+# Output Settings
+output:
+  directory: data/reports
+  formats:
+    - json
+    - html
+    - csv
+  filename_prefix: detection_report
+
+# Paths
+paths:
+  reference_ads: data/reference_ads
+  broadcasts: data/broadcasts
+  reports: data/reports
